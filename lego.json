@@ -1,0 +1,63 @@
+{
+  "manifestVersion": "1",
+  "id": "orgmap.stats",
+  "version": "0.1.0",
+  "contract": "1.0",
+  "title": "Org Stats",
+  "description": "Computes header statistics from an Org snapshot: teams, members, tasks, running, done today.",
+  "kind": "aggregator",
+  "command": ["python3", "src/main.py"],
+  "ops": {
+    "run": {
+      "inputSchema": "./schemas/run.input.json",
+      "outputSchema": "./schemas/run.output.json",
+      "description": "Count teams, members and tasks in an Org snapshot produced by orgmap.org-project. Pure: touches no store, reads no clock.",
+      "idempotent": true,
+      "exampleInput": {
+        "today": "2026-12-27",
+        "org": {
+          "name": "org-fractal",
+          "teams": [
+            {
+              "id": "team_demo",
+              "name": "Platform",
+              "tagline": "Builds the runtime",
+              "color": "#6366f1",
+              "lead": "mem_ada",
+              "members": [
+                {
+                  "id": "mem_ada",
+                  "type": "person",
+                  "name": "Ada",
+                  "handle": "@ada",
+                  "role": "lead",
+                  "status": "busy",
+                  "currentFocus": "Draft the plan",
+                  "dailyGoal": 1,
+                  "dailyDone": 0,
+                  "tasks": [
+                    { "id": "task_1", "title": "Draft the plan", "progress": 30, "status": "in-progress", "priority": "high", "due": "", "owner": "mem_ada" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "kindConsumes": [],
+  "kindProduces": [],
+  "effects": {
+    "reads": [],
+    "writes": [],
+    "destructive": false
+  },
+  "limits": {
+    "timeoutMs": 30000,
+    "maxInputBytes": 1048576,
+    "maxOutputBytes": 16777216
+  },
+  "author": "jayesh",
+  "license": "MIT"
+}

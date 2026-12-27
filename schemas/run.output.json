@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "orgmap.stats run output",
+  "type": "object",
+  "required": ["totalTeams", "people", "agents", "totalMembers", "totalTasks", "running", "blocked", "doneToday", "doneTodayRatio"],
+  "properties": {
+    "totalTeams": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of teams in the snapshot. Feeds the Header 'teams' stat (org.teams.length in Header.tsx)."
+    },
+    "people": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Members with type 'person' across all teams. Feeds the Header 'people' stat."
+    },
+    "agents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Members with type 'agent' across all teams. Feeds the Header 'agents' stat."
+    },
+    "totalMembers": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "people plus agents. Members with a missing or unknown type are not counted, mirroring org-project's rule that an out-of-vocabulary member_type is skipped."
+    },
+    "totalTasks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Task objects across all members of all teams, any status."
+    },
+    "running": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tasks with status 'in-progress'. Feeds the Header 'running' stat, the accented one."
+    },
+    "blocked": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tasks with status 'blocked'. Not shown in Header.tsx today; consumed by downstream dashboards."
+    },
+    "doneToday": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tasks completed today: the sum of each member's dailyDone in the snapshot. It is deliberately NOT the count of status 'done' tasks, because a task done yesterday still shows status 'done'. The snapshot's Task shape carries no completion date, so dailyDone -- which org-project computed against the same 'today' -- is the only sound source."
+    },
+    "doneTodayRatio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "doneToday divided by totalTasks, rounded to 4 decimals; 0 when there are no tasks. Not shown in Header.tsx today; consumed by downstream dashboards."
+    }
+  },
+  "additionalProperties": false
+}

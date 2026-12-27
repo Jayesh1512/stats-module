@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "orgmap.stats run input",
+  "type": "object",
+  "required": ["org", "today"],
+  "properties": {
+    "org": {
+      "description": "The Org object exactly as produced by orgmap.org-project: { name, teams: [ { members: [ { type, dailyDone, tasks: [ { status } ] } ] } ]. Only the counting-relevant fields are read; everything else is ignored. The shape is checked defensively in the service so a malformed org comes back as BAD_INPUT with exit 1, never a crash."
+    },
+    "today": {
+      "description": "The caller's date as 'YYYY-MM-DD', the same value the caller passed to orgmap.org-project when it built the snapshot. Required for contract symmetry between the read-path modules; the module itself never reads a clock and stays deterministic."
+    }
+  },
+  "additionalProperties": false
+}
